@@ -40,11 +40,19 @@ export default defineConfig(
         "no-unused-vars": [
           "error",
           {
-            "argsIgnorePattern": "next"
+            "argsIgnorePattern": "next",
+            "varsIgnorePattern": "^_"
           }
         ],
         "no-var": "error",
         "no-warning-comments": "off",
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          {
+            "argsIgnorePattern": "next",
+            "varsIgnorePattern": "^_"
+          }
+        ],
         "prefer-destructuring": ["error", {
           "array": true,
           "object": true
