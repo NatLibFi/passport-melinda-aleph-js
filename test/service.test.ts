@@ -4,6 +4,7 @@ import assert from 'node:assert';
 import {describe, it, before, after, beforeEach} from 'node:test';
 import HttpStatus from 'http-status';
 import * as testContext from '../src/service.ts';
+import {createAlephOptions} from '../src/service.ts';
 import {Error as AuthenticationError} from '@natlibfi/melinda-commons';
 import {Agent, MockAgent, setGlobalDispatcher} from 'undici';
 import createDebugLogger from 'debug';
@@ -28,11 +29,12 @@ const ownAuthzApiKey = 'foobar'; // njsscan-ignore: node_api_key
 const userLibrary = 'foo'; // njsscan-ignore: node_username
 const username = 'foo'; // njsscan-ignore: node_username
 const password = 'bar'; // njsscan-ignore: node_password
+const options = createAlephOptions({xServiceURL, userLibrary, ownAuthzURL, ownAuthzApiKey});
 
 describe('authentication/service', () => {
   describe('factory', () => {
     it('Should create the expected object', () => {
-      const service = testContext.createService({xServiceURL, userLibrary, ownAuthzURL, ownAuthzApiKey});
+      const service = testContext.createService(options);
       assert.ok(service.constructor === Object);
       assert.ok(typeof service.authenticate === 'function');
       //assert.ok(service.authenticate());
@@ -68,7 +70,7 @@ describe('authentication/service', () => {
         mockPool.intercept({path: `/${username}`})
           .reply(HttpStatus.OK, authzResponse1);
 
-        const service = testContext.createService({xServiceURL, userLibrary, ownAuthzURL, ownAuthzApiKey});
+        const service = testContext.createService(options);
         const user = await service.authenticate({username, password});
 
         assert.deepEqual(user, JSON.parse(userData1));
@@ -87,7 +89,7 @@ describe('authentication/service', () => {
         mockPool.intercept({path: `/${username}`})
           .reply(HttpStatus.OK, authzResponse1);
 
-        const service = testContext.createService({xServiceURL, userLibrary, ownAuthzURL, ownAuthzApiKey});
+        const service = testContext.createService(options);
         const user = await service.authenticate({username, password});
 
         assert.deepEqual(user, JSON.parse(userData2));
@@ -103,7 +105,7 @@ describe('authentication/service', () => {
         mockPool.intercept({path: `/?op=user-auth&library=${userLibrary}&staff_user=${username}&staff_pass=${password}`})
           .reply(200, authnResponse2);
 
-        const service = testContext.createService({xServiceURL, userLibrary, ownAuthzURL, ownAuthzApiKey});
+        const service = testContext.createService(options);
 
         try {
           await service.authenticate({username, password});
@@ -125,7 +127,7 @@ describe('authentication/service', () => {
         mockPool.intercept({path: `/?op=user-auth&library=${userLibrary}&staff_user=${username}&staff_pass=${password}`})
           .reply(200, authnResponse3);
 
-        const service = testContext.createService({xServiceURL, userLibrary, ownAuthzURL, ownAuthzApiKey});
+        const service = testContext.createService(options);
 
         try {
           await service.authenticate({username, password});
@@ -149,7 +151,7 @@ describe('authentication/service', () => {
         mockPool.intercept({path: `/?op=user-auth&library=${userLibrary}&staff_user=${username}&staff_pass=${password}`})
           .reply(500);
 
-        const service = testContext.createService({xServiceURL, userLibrary, ownAuthzURL, ownAuthzApiKey});
+        const service = testContext.createService(options);
 
         try {
           await service.authenticate({username, password});
@@ -179,7 +181,7 @@ describe('authentication/service', () => {
         mockPool.intercept({path: `/${username}`})
           .reply(HttpStatus.INTERNAL_SERVER_ERROR);
 
-        const service = testContext.createService({xServiceURL, userLibrary, ownAuthzURL, ownAuthzApiKey});
+        const service = testContext.createService(options);
 
         try {
           await service.authenticate({username, password});

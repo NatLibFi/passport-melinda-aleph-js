@@ -7,11 +7,42 @@ import createDebugLogger from 'debug';
 const debugDev = createDebugLogger('@natlibfi/passport-melinda-aleph:dev');
 const debugDevData = debugDev.extend('data');
 
+/** A string validated to be non-empty. Never construct directly; obtain via {@link createAlephOptions}. */
+export type NonEmptyString = string & {readonly __brand: 'NonEmptyString'};
+
+/** Raw, unvalidated Aleph config as accepted by {@link generatePassportMiddlewares} and {@link createAlephOptions}. */
+export interface AlephOptionsInput {
+  xServiceURL?: string;
+  userLibrary?: string;
+  ownAuthzURL?: string;
+  ownAuthzApiKey?: string;
+}
+
+/** Validated Aleph config. All fields are guaranteed non-empty. Obtain via {@link createAlephOptions}. */
 export interface AlephOptions {
-  xServiceURL: string;
-  userLibrary: string;
-  ownAuthzURL: string;
-  ownAuthzApiKey: string;
+  xServiceURL: NonEmptyString;
+  userLibrary: NonEmptyString;
+  ownAuthzURL: NonEmptyString;
+  ownAuthzApiKey: NonEmptyString;
+}
+
+/**
+ * Validate a raw Aleph config into an {@link AlephOptions}.
+ *
+ * Throws when any of `xServiceURL`, `userLibrary`, `ownAuthzURL` or
+ * `ownAuthzApiKey` is missing or empty. This is the only way to create an
+ * {@link AlephOptions}.
+ */
+export function createAlephOptions(input: AlephOptionsInput): AlephOptions {
+  if (!isCompleteAlephOptions(input)) {
+    throw new Error('Incomplete Aleph options: "xServiceURL", "userLibrary", "ownAuthzURL" and "ownAuthzApiKey" must be non-empty strings');
+  }
+  // All fields validated non-empty above; the NonEmptyString invariant holds
+  return input as AlephOptions;
+}
+
+export function isCompleteAlephOptions(input: AlephOptionsInput): input is AlephOptions {
+  return Boolean(input.xServiceURL && input.userLibrary && input.ownAuthzURL && input.ownAuthzApiKey);
 }
 
 export interface Name {
