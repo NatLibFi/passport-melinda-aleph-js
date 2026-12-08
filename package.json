@@ -32,8 +32,8 @@
 		"typecheck": "tsc -p tsconfig.check.json",
 		"lint": "eslint src",
 		"lint:dev": "eslint --fix src",
-		"test:base": "cross-env NODE_ENV=test node --test --test-force-exit --experimental-test-coverage --test-reporter=spec './test/*.test.ts'",
-		"dev:test": "cross-env DEBUG=@natlibfi/* LOG_LEVEL=debug NODE_ENV=test node --watch --test --experimental-test-coverage --test-reporter=spec './test/*.test.ts'",
+		"test:base": "NODE_ENV=test node --test --test-force-exit --experimental-test-coverage --test-reporter=spec './test/*.test.ts'",
+		"dev:test": "DEBUG=@natlibfi/* LOG_LEVEL=debug NODE_ENV=test node --watch --test --experimental-test-coverage --test-reporter=spec './test/*.test.ts'",
 		"test": "npm run lint && npm run typecheck && npm run test:base"
 	},
 	"dependencies": {
@@ -42,16 +42,13 @@
 		"debug": "^4.4.3",
 		"http-status": "^2.1.0",
 		"passport": "^0.7.0",
-		"passport-http": "^0.3.0",
-		"passport-http-bearer": "^1.0.1",
+		"passport-strategy": "^1.0.0",
 		"uuid": "^14.0.0"
 	},
 	"devDependencies": {
 		"@types/debug": "^4.1.13",
 		"@types/node": "^26.6.6",
-		"@types/passport-http": "^0.3.11",
-		"@types/passport-http-bearer": "^1.0.4",
-		"cross-env": "^10.1.0",
+		"@types/passport-strategy": "^0.2.38",
 		"eslint": "^10.14.0",
 		"jiti": "^2.7.0",
 		"typescript": "^6.0.3",

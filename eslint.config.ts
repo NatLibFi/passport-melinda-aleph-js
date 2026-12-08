@@ -37,13 +37,8 @@ export default defineConfig(
             "allowForLoopAfterthoughts": true
           }
         ],
-        "no-unused-vars": [
-          "error",
-          {
-            "argsIgnorePattern": "next",
-            "varsIgnorePattern": "^_"
-          }
-        ],
+        // Superseded by @typescript-eslint/no-unused-vars, which understands type signatures
+        "no-unused-vars": "off",
         "no-var": "error",
         "no-warning-comments": "off",
         "@typescript-eslint/no-unused-vars": [
