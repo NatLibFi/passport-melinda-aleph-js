@@ -64,12 +64,12 @@ describe('BasicStrategy', () => {
 
   it('Should challenge when verify rejects the credentials', async () => {
     const outcome = await run(() => Promise.resolve(false), `Basic ${encode('foo:bar')}`);
-    assert.deepEqual(outcome, {action: 'fail', args: ['Basic realm="Users"', 401]});
+    assert.deepEqual(outcome, {action: 'fail', args: ['Basic realm="Melinda", charset="UTF-8"', 401]});
   });
 
   it('Should challenge without calling verify when the header is missing', async () => {
     const outcome = await run(() => assert.fail('verify should not be called'));
-    assert.deepEqual(outcome, {action: 'fail', args: ['Basic realm="Users"', 401]});
+    assert.deepEqual(outcome, {action: 'fail', args: ['Basic realm="Melinda", charset="UTF-8"', 401]});
   });
 
   it('Should fail with 400 on malformed credentials', async () => {

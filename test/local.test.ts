@@ -184,7 +184,7 @@ describe('local middlewares over HTTP', () => {
   it('Should challenge invalid credentials', async () => {
     const response = await request('/credentials', `Basic ${btoa('foo:wrong')}`);
     assert.equal(response.status, 401);
-    assert.equal(response.headers.get('www-authenticate'), 'Basic realm="Users"');
+    assert.equal(response.headers.get('www-authenticate'), 'Basic realm="Melinda", charset="UTF-8"');
   });
 
   it('Should reject unknown tokens', async () => {

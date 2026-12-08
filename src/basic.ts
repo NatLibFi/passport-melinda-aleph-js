@@ -50,8 +50,9 @@ export function parseBasicAuthorization(header: string | undefined): BasicAuthor
   return {kind: 'credentials', username, password};
 }
 
-// RFC 7617 requires a realm in the Basic challenge; there is a single protection space here
-const challenge = 'Basic realm="Users"';
+// RFC 7617 requires a realm in the Basic challenge (there is a single protection space here);
+// charset tells clients the credentials are decoded as UTF-8 (RFC 7617, section 2.1)
+const challenge = 'Basic realm="Melinda", charset="UTF-8"';
 
 /** Passport strategy for HTTP Basic authentication. */
 export class BasicStrategy<User> extends Strategy {
