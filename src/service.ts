@@ -2,10 +2,10 @@ import HttpStatus from 'http-status';
 import {URL} from 'url';
 import {DOMParser, type Document} from '@xmldom/xmldom';
 import {Error as AuthenticationError} from '@natlibfi/melinda-commons';
-import createDebugLogger from 'debug';
+// import createDebugLogger from 'debug';
 
-const debugDev = createDebugLogger('@natlibfi/passport-melinda-aleph:dev');
-const debugDevData = debugDev.extend('data');
+// const debugDev = createDebugLogger('@natlibfi/passport-melinda-aleph:dev');
+// const debugDevData = debugDev.extend('data');
 
 /**
  * Aleph config. Every field must be a non-empty string; {@link createService}
@@ -69,10 +69,10 @@ export function createService(input: AlephOptions) {
     requestURL.searchParams.set('staff_user', username);
     requestURL.searchParams.set('staff_pass', password);
 
-    debugDev(`Fetching: ${requestURL}`);
+    // debugDev(`Fetching: ${requestURL}`);
     const response = await fetch(requestURL);
     const body = await response.text();
-    debugDevData(`Response (status: ${response.status}): ${JSON.stringify(body)}`);
+    // debugDevData(`Response (status: ${response.status}): ${JSON.stringify(body)}`);
 
     if (response.status !== HttpStatus.OK) {
       throw new AuthenticationError(response.status, body);
@@ -99,7 +99,7 @@ function checkForErrors(doc: Document): void {
   const hasErrors = doc.getElementsByTagName('error').length > 0;
 
   if (invalidReply || hasErrors) {
-    debugDev(`We have some kind of error`)
+    // debugDev(`We have some kind of error`)
     throw new AuthenticationError(HttpStatus.BAD_REQUEST, 'X-server authentication error');
   }
 }
@@ -108,7 +108,7 @@ function checkForErrors(doc: Document): void {
 function parseUserInfo(doc: Document, username: string): Omit<MelindaUser, 'authorization'> {
   const z66 = doc.getElementsByTagName('z66').item(0);
   if (!z66) {
-    debugDev(`We have some kind of error`)
+    // debugDev(`We have some kind of error`)
     throw new AuthenticationError(HttpStatus.BAD_REQUEST, 'X-server authentication error');
   }
 
@@ -138,7 +138,7 @@ function parseZ66Field(nodeName: string, value: string): Profile {
 
 function parseName(value: string): Name {
   const parts = value.split(/ /u);
-  debugDev(`parseName: value: ${value}, parts: ${JSON.stringify(parts)}`)
+  // debugDev(`parseName: value: ${value}, parts: ${JSON.stringify(parts)}`)
   const obj: Name = {
     givenName: parts[0] ?? '', //first element
     familyName: parts.slice(-1)[0] ?? '' //last element
@@ -146,7 +146,7 @@ function parseName(value: string): Name {
 
   if (parts.length > 2) {
     const middle = parts.slice(1,-1).join(' '); // elements between first and last
-    debugDev(`parseName: middle: ${JSON.stringify(middle)}`);
+    // debugDev(`parseName: middle: ${JSON.stringify(middle)}`);
     return {...obj, middleName: middle};
   }
 
@@ -155,14 +155,14 @@ function parseName(value: string): Name {
 
 async function getOwnTags({ownAuthzURL, ownAuthzApiKey, username}: {ownAuthzURL: string, ownAuthzApiKey: string, username: string}): Promise<string[]> {
   const url = new URL(`${ownAuthzURL}/${username}`);
-  debugDev(`Fetching OWN tags: ${url}`);
+  // debugDev(`Fetching OWN tags: ${url}`);
   const response = await fetch(url, {
     headers: {
       Authorization: `Bearer ${ownAuthzApiKey}`,
       Accept: 'application/json'
     }
   });
-  debugDevData(`OWN tags response status: ${response.status}`);
+  // debugDevData(`OWN tags response status: ${response.status}`);
   if (response.status !== HttpStatus.OK) {
     throw new Error(`OWN auth API call failed (${response.status}): ${await response.text()}`);
   }
